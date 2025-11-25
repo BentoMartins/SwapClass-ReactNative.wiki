@@ -1,98 +1,185 @@
-# Guia de Instalação e Execução
 
-### 🔹 Pré-requisitos
-Antes de iniciar, garanta que as seguintes ferramentas estejam instaladas no seu ambiente:
-- **Node.js** e **npm**
-- **Java 17** ou superior
-- **PostgreSQL**
-- **Expo CLI**
-- **Git**
+# 🛠️ Guia de Instalação e Execução — SwapClass
 
----
+## 📋 Pré-requisitos
 
-## 🧠 Clonando o projeto
+Antes de iniciar, certifique-se de ter instalado:
 
-Abra o terminal e execute:
+### 🔹 Backend (Java + Spring Boot + Microservices)
 
-```bash
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd seu-repositorio
-````
+* **Docker**
+* **Docker Compose**
+* **Git**
+* (Opcional) **Java 17+**
 
----
+### 🔹 Frontend (React Native + Expo)
 
-## ⚙️ Back-end
-
-1. Acesse a pasta do serviço desejado, por exemplo:
-
-```bash
-cd backend/user-service
-```
-
-2. Configure o arquivo `application.properties` com suas credenciais do banco de dados PostgreSQL, como no exemplo abaixo:
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/nome_do_banco
-spring.datasource.username=seu_usuario
-spring.datasource.password=sua_senha
-spring.jpa.hibernate.ddl-auto=update
-```
-
-3. Execute o microserviço com o comando:
-
-```bash
-mvn spring-boot:run
-```
-
-4. O serviço estará disponível em:
-
-```
-http://localhost:8080
-```
-
-(ou na porta definida em `application.properties`)
+* **Node.js (LTS)**
+* **NPM** ou **Yarn**
+* **Expo CLI / Expo Go**
+* **Git**
+* (Opcional) **Android Studio** / **Xcode**
 
 ---
 
-## 📱 Front-end
+# ⚙️ Backend — Executando os Microserviços
 
-1. Acesse a pasta do front-end:
+1. **Clone o repositório do backend**
 
-```bash
-cd frontend
+```
+git clone <URL-do-repositório-backend>
 ```
 
-2. Instale as dependências:
+2. **Acesse o diretório onde está o Docker Compose**
 
-```bash
+```
+cd backend/
+```
+
+3. **Suba todos os microsserviços e o banco de dados**
+
+```
+docker-compose up --build -d
+```
+
+4. **Verifique se está tudo rodando**
+
+```
+docker ps
+```
+
+O **API Gateway** ficará disponível na porta:
+
+```
+8765
+```
+
+---
+
+# 🌐 Encontrando o seu IPv4 (necessário para o app)
+
+O aplicativo precisa acessar o backend pela rede local usando seu **IPv4**.
+
+### Como obter:
+
+1. Abra o **CMD**
+2. Execute:
+
+```
+ipconfig
+```
+
+3. Procure por:
+
+```
+Endereço IPv4 . . . . . . : 192.168.x.x
+```
+
+Esse será o IP usado para acessar:
+
+```
+http://SEU-IPV4:8765
+```
+
+Exemplo:
+
+```
+http://192.168.0.15:8765
+```
+
+---
+
+# 📱 Frontend — Executando o Aplicativo
+
+1. **Clone o repositório do frontend**
+
+```
+git clone <URL-do-repositório-frontend>
+```
+
+2. **Acesse o diretório**
+
+```
+cd frontend/
+```
+
+3. **Instale as dependências**
+
+```
 npm install
 ```
 
-3. Execute o app:
+ou
 
-```bash
+```
+yarn install
+```
+
+---
+
+# 🔧 Configurando o acesso ao Backend (API)
+
+No frontend, a URL do backend fica em:
+
+```
+src/services/api.js
+```
+
+Exemplo de configuração:
+
+```javascript
+import axios from "axios";
+
+export const API_BASE_URL = "http://192.168.0.15:8765"; // seu IPv4 aqui
+
+export const api = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 5000,
+});
+```
+
+🔸 **Sempre usar o IPv4 + porta 8765**
+🔸 O celular (Expo Go) deve estar **na mesma rede Wi-Fi** que o backend
+
+---
+
+# ▶️ Iniciando o App com Expo
+
+Execute:
+
+```
 npx expo start
 ```
 
-4. Com o **Expo Go** instalado no seu celular (Android/iOS), escaneie o QR Code gerado no terminal para abrir o app.
+ou:
 
----
-
-## 🧩 Banco de Dados
-
-1. Inicie o PostgreSQL no seu ambiente local.
-2. Crie o banco de dados utilizado pelos microserviços:
-
-```sql
-createdb -U postgres db_product
-createdb -U postgres db_currency
-createdb -U postgres db_user
+```
+npm start
 ```
 
----
+O **Metro Bundler** será aberto.
 
-✅ **Após tudo configurado**, basta:
+Agora você pode:
 
-1. Iniciar todos os microserviços do back-end.
-2. Executar o app no Expo.
-3. Testar as rotas e funcionalidades conectadas.
+### 📱 No celular físico (Expo Go)
+
+* Abra o app **Expo Go**
+* Escaneie o QR Code exibido
+
+### 🤖 Android emulador
+
+Pressione:
+
+```
+a
+```
+
+### 🍎 Simulador iOS
+
+Pressione:
+
+```
+i
+```
+
+*(Apenas macOS)*
