@@ -6,7 +6,7 @@ O SwapClass utiliza um conjunto de tecnologias modernas para desenvolvimento mob
 
 ---
 
-# 🎯 Tecnologias Centrais (Core)
+# 🎯 Tecnologias Centrais
 
 ## **React Native**
 
