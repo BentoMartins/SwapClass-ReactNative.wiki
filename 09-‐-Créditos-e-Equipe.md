@@ -1,18 +1,22 @@
-# Créditos e Equipe
+# 👥 Créditos e Equipe
 
-Este projeto foi desenvolvido por alunos universitários como parte de uma disciplina de desenvolvimento de sistemas.
-
-### 👨‍💻 Equipe de Desenvolvimento
-- **Gabriel Rico**
-- **Augusto Godoy**
-- **Bento Martins**
-- **Henrique Gunther**
-- **Ricardo Zanandrea**
-- **Vitor Milani**
-
-### 🏫 Instituição
-Projeto acadêmico desenvolvido como entrega de avaliação na disciplina de Projeto, Design e Engenharia de Processos pela Instituição Atitus Educação.
+Este projeto foi idealizado e desenvolvido por alunos universitários como parte da disciplina de **Projeto, Design e Engenharia de Processos**, integrando conceitos de desenvolvimento mobile, arquitetura de microsserviços e boas práticas de engenharia de software.
 
 ---
 
-📚 [Voltar à página inicial](./Home)
+## 👨‍💻 Equipe de Desenvolvimento
+
+A seguir, os integrantes responsáveis pelo planejamento, implementação e documentação do **Swap Class**:
+
+* **Gabriel Rico**
+* **Augusto Godoy**
+* **Bento Martins**
+* **Henrique Gunther**
+* **Ricardo Zanandrea** 
+* **Vitor Milani** 
+
+---
+
+## 🏫 Instituição
+
+Projeto desenvolvido como parte da avaliação acadêmica na disciplina **Projeto, Design e Engenharia de Processos e Paradigma de Linguagens de Programação**, ofertada pela **Atitus Educação**.
