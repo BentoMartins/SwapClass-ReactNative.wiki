@@ -14,12 +14,12 @@ O objetivo deste aplicativo é facilitar a compra e venda de itens pessoais entr
 
 ## 🔧 Arquitetura
 
-* [[03 ‐ Arquitetura do Sistema]]
+* [[03 ‐ Arquitetura]]
 * [[04 ‐ Estruturação]]
 
 ## ⚙️ Funcionalidades
 
-* [[05 ‐ Funcionalidades Principais]]
+* [[05 ‐ Funcionalidades]]
 
 ## 🛠️ Guia
 
