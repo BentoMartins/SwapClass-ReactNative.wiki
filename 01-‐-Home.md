@@ -15,7 +15,7 @@ O objetivo deste aplicativo é facilitar a compra e venda de itens pessoais entr
 ## 🔧 Arquitetura
 
 * [[03 ‐ Arquitetura do Sistema]]
-* [[04 ‐ Estrutura do Frontend]]
+* [[04 ‐ Estruturação]]
 
 ## ⚙️ Funcionalidades
 
