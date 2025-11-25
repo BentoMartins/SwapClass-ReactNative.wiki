@@ -1,4 +1,4 @@
-# 🏗️ Arquitetura do Sistema — SwapClass (React Native)
+# 🏗️ Arquitetura do Sistema — SwapClass
 
 ## 📌 Visão Geral
 
